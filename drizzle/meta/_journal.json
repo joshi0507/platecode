@@ -1,0 +1,24 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "id": "palatecode",
+  "prevId": "",
+  "tables": {
+    "users": {
+      "name": "users",
+      "schema": "",
+      "columns": {
+        "id": { "name": "id", "type": "serial", "primaryKey": true, "notNull": true },
+        "phone": { "name": "phone", "type": "varchar(20)", "primaryKey": false, "notNull": true, "unique": true },
+        "email": { "name": "email", "type": "varchar(255)", "primaryKey": false, "notNull": false },
+        "name": { "name": "name", "type": "varchar(255)", "primaryKey": false, "notNull": true },
+        "role": { "name": "role", "type": "varchar(50)", "primaryKey": false, "notNull": true },
+        "restaurant_id": { "name": "restaurant_id", "type": "integer", "primaryKey": false, "notNull": false },
+        "status": { "name": "status", "type": "varchar(50)", "primaryKey": false, "notNull": true, "default": "'active'" },
+        "created_at": { "name": "created_at", "type": "timestamp", "primaryKey": false, "notNull": false, "default": "now()" },
+        "updated_at": { "name": "updated_at", "type": "timestamp", "primaryKey": false, "notNull": false, "default": "now()" }
+      },
+      "indexes": { "idx_users_phone": { "name": "idx_users_phone", "columns": ["phone"], "isUnique": false } }
+    }
+  }
+}
